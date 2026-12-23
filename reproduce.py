@@ -2,7 +2,7 @@
 import hashlib
 import sys
 from pathlib import Path
-from CFD_Simulations.rde_benchmarks import report
+from rde_benchmarks import report
 
 if __name__ == '__main__':
     if len(sys.argv) != 2:

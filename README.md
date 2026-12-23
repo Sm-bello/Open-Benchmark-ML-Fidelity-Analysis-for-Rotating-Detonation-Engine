@@ -4,10 +4,10 @@
 
 ## Reproduction
 
-Use Python 3.12 with NumPy 2.4.6. Run from this repository's root:
+Tested with Python 3.14 and NumPy 2.4.6. Run from this repository's root:
 
 ```sh
-python -B -m unittest discover -s CFD_Simulations -p 'test_benchmarks.py'
+python -B -m unittest test_benchmarks
 python -B reproduce.py spatial_fields_fixed.npz
 ```
 
