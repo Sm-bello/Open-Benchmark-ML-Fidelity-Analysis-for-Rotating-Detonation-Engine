@@ -2,7 +2,24 @@
 
 **Scope correction.** This is a software benchmark on 12 nonreacting OpenFOAM trajectories, not a validated rotating detonation dataset. Combustion was inactive in the original cases: water and heat release stayed zero. The 60 generated samples in the historical RDE-72 collection are not independent simulations and are excluded. Earlier neural speedup, engine performance and conference publication claims are withdrawn pending evidence.
 
-## Reproduction
+## Quick start
+
+Install Git and Python 3.11+ with pip and venv. On Windows use `py` if needed, or `python3` on Linux and macOS.
+
+```sh
+git clone https://github.com/Sm-bello/Open-Benchmark-ML-Fidelity-Analysis-for-Rotating-Detonation-Engine.git phi-twin
+cd phi-twin
+python quickstart.py
+```
+
+The [launcher](quickstart.py) creates `.venv`, installs pinned NumPy, runs the tests, downloads the [198 MB archive](https://github.com/Sm-bello/Open-Benchmark-ML-Fidelity-Analysis-for-Rotating-Detonation-Engine/releases/download/v0.1.0-rc.1/spatial_fields_fixed.npz) once and prints the scores. No GPU, OpenFOAM or GitHub account is needed to score saved fields. Compare the last four lines with the table below.
+
+- **Small test:** `python quickstart.py --test-only` skips the dataset.
+- **Local data:** `python quickstart.py /absolute/path/to/spatial_fields_fixed.npz` skips downloading the archive.
+- **Installable CLI:** in your own virtual environment run `python -m pip install .` then `phi-twin`.
+- **Source:** [data checks](reproduce.py), [folds and models](rde_benchmarks.py), [tests](test_benchmarks.py). [MIT](LICENSE) covers code only.
+
+## Manual reproduction
 
 Tested with Python 3.14 and NumPy 2.4.6. Run from this repository's root:
 
