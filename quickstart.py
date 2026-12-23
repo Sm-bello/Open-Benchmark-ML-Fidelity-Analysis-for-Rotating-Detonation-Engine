@@ -17,5 +17,9 @@ if __name__ == '__main__':
         subprocess.run([python, *args], cwd=root, check=True)
     run('-m', 'pip', 'install', '-r', 'requirements.txt')
     run('-m', 'unittest', 'discover')
-    if sys.argv[1:] != ['--test-only']:
+    if len(sys.argv) == 1 or sys.argv[1:] == ['--replay']:
+        run('replay.py')
+    elif sys.argv[1:2] == ['--trials']:
+        run('trials.py', *sys.argv[2:])
+    elif sys.argv[1:] != ['--test-only']:
         run('reproduce.py', *sys.argv[1:])

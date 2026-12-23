@@ -12,7 +12,7 @@ cd phi-twin
 python quickstart.py
 ```
 
-The [launcher](quickstart.py) creates `.venv`, installs pinned NumPy, runs the tests, downloads the [198 MB archive](https://github.com/Sm-bello/Open-Benchmark-ML-Fidelity-Analysis-for-Rotating-Detonation-Engine/releases/download/v0.1.0-rc.1/spatial_fields_fixed.npz) once and prints the scores. No GPU, OpenFOAM or GitHub account is needed to score saved fields. Compare the last four lines with the table below.
+The [launcher](quickstart.py) installs pinned NumPy in `.venv`, runs the tests, and refits the models from compact field statistics. No GPU, solver or dataset download is needed for this replay. It checks every RMSE against the saved [full-field scores](reference_scores.csv). See [research questions, results and limitations](EXPERIMENTS.md).
 
 - **Small test:** `python quickstart.py --test-only` skips the dataset.
 - **Local data:** `python quickstart.py /absolute/path/to/spatial_fields_fixed.npz` skips downloading the archive.
